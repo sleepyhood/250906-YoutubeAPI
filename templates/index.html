@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube 임베드 데모</title>
+    <style>#player{aspect-ratio:16/9;max-width:800px}</style>
+  </head>
+  <body>
+    <h1>노래 검색</h1>
+    <input id="title" placeholder="제목" />
+    <input id="artist" placeholder="아티스트" />
+    <button onclick="go()">불러오기</button>
+    <div id="player"></div>
+
+    <script>
+      async function go(){
+        const t = document.getElementById('title').value;
+        const a = document.getElementById('artist').value;
+        const r = await fetch(`/api/youtube/search?title=${encodeURIComponent(t)}&artist=${encodeURIComponent(a)}`);
+        const { videoId, error } = await r.json();
+        if (error || !videoId) { alert(error || "검색 결과 없음"); return; }
+        document.getElementById('player').innerHTML =
+          `<iframe width="100%" height="100%"
+             src="https://www.youtube.com/embed/${videoId}?rel=0"
+             title="YouTube video player" frameborder="0"
+             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+             allowfullscreen></iframe>`;
+      }
+      // 데모용 기본값
+      document.getElementById('title').value = '비비드라라러브';
+      document.getElementById('artist').value = 'EROS';
+    </script>
+  </body>
+</html>
